@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LabGirl VR - Laboratório</title>
+
+    <!-- A-FRAME -->
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        :root {
+            --azul: #4CC9F0;
+            --roxo: #7B2CBF;
+            --rosa: #F72585;
+            --azul-claro: #A9E8FF;
+            --fundo: #05060a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+
+            margin: 0;
+            padding: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            font-family: 'Rajdhani', Arial, sans-serif;
+
+            background: var(--fundo);
+        }
+
+
+        /* =====================================================
+           INTERFACE
+        ===================================================== */
+
+        #interface {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            pointer-events: none;
+
+            z-index: 100;
+        }
+
+
+        /* CANTOS */
+
+        #interface::before,
+        #interface::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 34px;
+            height: 34px;
+
+            border: 2px solid rgba(76, 201, 240, 0.45);
+
+            z-index: 101;
+        }
+
+
+        #interface::before {
+
+            top: 18px;
+            left: 18px;
+
+            border-right: none;
+            border-bottom: none;
+        }
+
+
+        #interface::after {
+
+            bottom: 18px;
+            right: 18px;
+
+            border-left: none;
+            border-top: none;
+        }
+
+
+        /* =====================================================
+           INSTRUÇÃO
+        ===================================================== */
+
+        #instrucao {
+
+            position: absolute;
+
+            top: 5%;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            padding: 10px 28px;
+
+            background: rgba(6, 6, 14, 0.78);
+
+            border: 1px solid rgba(247, 37, 133, 0.40);
+
+            color: var(--azul-claro);
+
+            border-radius: 999px;
+
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            text-align: center;
+
+            box-shadow:
+                0 0 18px rgba(76, 201, 240, 0.15);
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           DIÁLOGO
+        ===================================================== */
+
+        #dialogo {
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 9%;
+
+            transform: translateX(-50%) translateY(10px);
+
+            width: 70%;
+            max-width: 850px;
+
+            padding: 22px 34px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(10, 8, 20, 0.90),
+                    rgba(5, 6, 10, 0.94)
+                );
+
+            border: 1px solid rgba(76, 201, 240, 0.35);
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 0 0 1px rgba(123, 44, 191, 0.15),
+                0 12px 34px rgba(0, 0, 0, 0.55),
+                0 0 24px rgba(76, 201, 240, 0.12);
+
+            color: #eaf6ff;
+
+            text-align: center;
+
+            font-size: 22px;
+            font-weight: 600;
+
+            letter-spacing: 0.3px;
+
+            display: none;
+
+            opacity: 0;
+
+            transition:
+                opacity .35s ease,
+                transform .35s ease;
+        }
+
+
+        #dialogo.visivel {
+
+            opacity: 1;
+
+            transform:
+                translateX(-50%)
+                translateY(0);
+        }
+
+
+        #dialogo::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -1px;
+
+            left: 20px;
+            right: 20px;
+
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--azul),
+                    var(--roxo),
+                    var(--rosa)
+                );
+
+            border-radius: 2px;
+        }
+
+
+        /* =====================================================
+           BOTÃO PROFESSOR
+        ===================================================== */
+
+        #botaoProfessor {
+
+            position: absolute;
+
+            left: 50%;
+            bottom: 22%;
+
+            transform: translateX(-50%);
+
+            padding: 16px 38px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--roxo),
+                    var(--rosa)
+                );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 15px;
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            pointer-events: auto;
+
+            display: none;
+
+            box-shadow:
+                0 0 22px rgba(247, 37, 133, 0.45),
+                0 6px 18px rgba(0, 0, 0, 0.4);
+        }
+
+
+        #botaoProfessor:hover {
+
+            filter: brightness(1.15);
+
+            transform:
+                translateX(-50%)
+                translateY(-2px);
+        }
+
+
+        /* =====================================================
+           MENSAGEM FINAL
+        ===================================================== */
+
+        #mensagemFinal {
+
+            position: absolute;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle at 50% 40%,
+                    rgba(123, 44, 191, 0.22),
+                    transparent 60%
+                ),
+                rgba(0, 0, 0, 0.94);
+
+            color: #f2f7ff;
+
+            text-align: center;
+
+            padding: 40px;
+
+            opacity: 0;
+
+            transition: opacity 1.2s ease;
+
+            pointer-events: auto;
+        }
+
+
+        #mensagemFinal.visivel {
+
+            opacity: 1;
+        }
+
+
+        #mensagemFinal p {
+
+            font-size: 32px;
+
+            font-weight: 600;
+
+            line-height: 1.4;
+
+            max-width: 780px;
+
+            margin: 0 auto 18px;
+
+            text-shadow:
+                0 0 24px rgba(76, 201, 240, 0.35);
+        }
+
+
+        #mensagemFinal small {
+
+            display: inline-block;
+
+            margin-top: 10px;
+
+            font-family: 'Orbitron', sans-serif;
+
+            font-size: 13px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            color: var(--rosa);
+        }
+
+
+        /* =====================================================
+           CROSSHAIR
+        ===================================================== */
+
+        #crosshair {
+
+            position: fixed;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 10px;
+            height: 10px;
+
+            border: 1px solid rgba(247, 37, 133, 0.8);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            z-index: 99;
+
+            box-shadow:
+                0 0 10px rgba(247, 37, 133, 0.7);
+        }
+
+
+        /* =====================================================
+           RESPONSIVO
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            #dialogo {
+
+                width: 90%;
+
+                font-size: 18px;
+
+                padding: 18px;
+            }
+
+            #instrucao {
+
+                font-size: 10px;
+
+                letter-spacing: 1px;
+
+                max-width: 90%;
+
+                white-space: normal;
+            }
+
+            #mensagemFinal p {
+
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     INTERFACE
+===================================================== -->
+
+<div id="interface">
+
+    <div id="instrucao">
+        Aguarde o professor...
+    </div>
+
+
+    <div id="dialogo"></div>
+
+
+    <button id="botaoProfessor">
+
+        CHAMAR PROFESSOR
+
+    </button>
+
+
+    <div id="mensagemFinal">
+
+        <div>
+
+            <p>
+                E se, mesmo fazendo tudo certo,
+                você ainda precisasse provar
+                que era capaz?
+            </p>
+
+            <small>
+                LabGirl VR
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="crosshair"></div>
+
+
+
+<!-- =====================================================
+     CENA VR
+===================================================== -->
+
+<a-scene
+
+    background="color: #cfe3f2"
+
+    fog="
+        type: exponential;
+        color: #cfe3f2;
+        density: 0.018
+    "
+
+    vr-mode-ui="enabled: true"
+
+    renderer="
+        antialias: true;
+        colorManagement: true
+    "
+>
+
+
+    <!-- =================================================
+         ASSETS
+    ================================================= -->
+
+    <a-assets>
+
+        <canvas
+            id="floor-canvas"
+            width="512"
+            height="512">
+        </canvas>
+
+        <canvas
+            id="bancada-canvas"
+            width="512"
+            height="512">
+        </canvas>
+
+    </a-assets>
+
+
+
+    <!-- =================================================
+         ILUMINAÇÃO
+    ================================================= -->
+
+    <a-light
+        type="ambient"
+        intensity="0.65"
+        color="#f4f7ff">
+    </a-light>
+
+
+    <a-light
+        type="directional"
+        intensity="0.9"
+        color="#fffdf5"
+        position="3 6 2"
+        light="castShadow: true">
+    </a-light>
+
+
+    <a-light
+        type="point"
+        color="#bfe4ff"
+        position="0 3.4 -6.6"
+        intensity="0.7"
+        distance="12">
+    </a-light>
+
+
+    <a-light
+        type="point"
+        color="#ffffff"
+        position="-3 4.4 -3"
+        intensity="0.5"
+        distance="10">
+    </a-light>
+
+
+    <a-light
+        type="point"
+        color="#ffffff"
+        position="3 4.4 -3"
+        intensity="0.5"
+        distance="10">
+    </a-light>
+
+
+
+    <!-- =================================================
+         CHÃO
+    ================================================= -->
+
+    <a-plane
+
+        rotation="-90 0 0"
+
+        width="30"
+        height="30"
+
+        material="
+            src: #floor-canvas;
+            repeat: 12 12;
+            shader: standard;
+            roughness: 0.75;
+            metalness: 0.05
+        ">
+
+    </a-plane>
+
+
+
+    <!-- =================================================
+         TETO
+    ================================================= -->
+
+    <a-plane
+
+        rotation="90 0 0"
+
+        position="0 4.6 -3"
+
+        width="16"
+        height="12"
+
+        color="#eef2f7">
+
+    </a-plane>
+
+
+    <!-- PAINÉIS DE LUZ -->
+
+    <a-plane
+        rotation="90 0 0"
+        position="-3 4.58 -3"
+        width="2.4"
+        height="1"
+        color="#fbfdff">
+    </a-plane>
+
+
+    <a-plane
+        rotation="90 0 0"
+        position="3 4.58 -3"
+        width="2.4"
+        height="1"
+        color="#fbfdff">
+    </a-plane>
+
+
+    <a-plane
+        rotation="90 0 0"
+        position="0 4.58 -6"
+        width="2.4"
+        height="1"
+        color="#fbfdff">
+    </a-plane>
+
+
+
+    <!-- =================================================
+         PAREDES
+    ================================================= -->
+
+    <a-box
+
+        position="0 3 -7"
+
+        width="16"
+        height="6"
+        depth="0.2"
+
+        material="
+            color:#dfe6ec;
+            shader:standard;
+            roughness:0.9
+        ">
+
+    </a-box>
+
+
+    <!-- rodapé -->
+
+    <a-box
+
+        position="0 0.15 -6.85"
+
+        width="16"
+        height="0.3"
+        depth="0.05"
+
+        color="#c6d0d8">
+
+    </a-box>
+
+
+
+    <!-- parede esquerda -->
+
+    <a-box
+
+        position="-8 3 -3"
+
+        rotation="0 90 0"
+
+        width="8"
+        height="6"
+        depth="0.2"
+
+        material="
+            color:#e6ebef;
+            shader:standard;
+            roughness:0.9
+        ">
+
+    </a-box>
+
+
+
+    <!-- parede direita -->
+
+    <a-box
+
+        position="8 3 -3"
+
+        rotation="0 90 0"
+
+        width="8"
+        height="6"
+        depth="0.2"
+
+        material="
+            color:#e6ebef;
+            shader:standard;
+            roughness:0.9
+        ">
+
+    </a-box>
+
+
+
+    <!-- =================================================
+         JANELAS
+    ================================================= -->
+
+    <a-plane
+
+        position="-4.2 3.3 -6.88"
+
+        width="2.6"
+        height="2"
+
+        color="#bfe0f7"
+
+        material="
+            shader:flat;
+            opacity:0.9
+        ">
+
+    </a-plane>
+
+
+    <a-plane
+
+        position="4.2 3.3 -6.88"
+
+        width="2.6"
+        height="2"
+
+        color="#bfe0f7"
+
+        material="
+            shader:flat;
+            opacity:0.9
+        ">
+
+    </a-plane>
+
+
+
+    <!-- =================================================
+         ESTANTE
+    ================================================= -->
+
+    <a-box
+
+        position="-6.6 1.1 -6.7"
+
+        width="1.8"
+        height="2.2"
+        depth="0.5"
+
+        color="#d7dde2">
+
+    </a-box>
+
+
+    <a-cylinder
+        position="-7.1 2.15 -6.6"
+        radius="0.09"
+        height="0.3"
+        color="#4CC9F0">
+    </a-cylinder>
+
+
+    <a-cylinder
+        position="-6.85 2.15 -6.6"
+        radius="0.09"
+        height="0.35"
+        color="#7B2CBF">
+    </a-cylinder>
+
+
+    <a-cylinder
+        position="-6.55 2.15 -6.6"
+        radius="0.09"
+        height="0.28"
+        color="#F72585">
+    </a-cylinder>
+
+
+    <a-cylinder
+        position="-6.3 2.15 -6.6"
+        radius="0.09"
+        height="0.32"
+        color="#8ee06b">
+    </a-cylinder>
+
+
+
+    <!-- =================================================
+         BANCADA DO USUÁRIO
+    ================================================= -->
+
+    <a-box
+
+        position="0 0.8 -3"
+
+        width="5"
+        height="1.2"
+        depth="1.5"
+
+        material="
+            src:#bancada-canvas;
+            shader:standard;
+            roughness:0.6
+        ">
+
+    </a-box>
+
+
+    <!-- tampo -->
+
+    <a-box
+
+        position="0 1.42 -3"
+
+        width="5.05"
+        height="0.05"
+        depth="1.55"
+
+        color="#2c2f33"
+
+        material="
+            shader:standard;
+            roughness:0.35;
+            metalness:0.15
+        ">
+
+    </a-box>
+
+
+
+    <!-- =================================================
+         VASILHA
+    ================================================= -->
+
+    <a-entity id="recipiente">
+
+        <!-- vidro -->
+
+        <a-cylinder
+
+            position="0 1.62 -3"
+
+            radius="0.7"
+
+            height="0.42"
+
+            open-ended="true"
+
+            material="
+                color:#dfeffb;
+                shader:standard;
+                transparent:true;
+                opacity:0.28;
+                roughness:0.15;
+                metalness:0.05;
+                side:double
+            ">
+
+        </a-cylinder>
+
+
+        <!-- líquido -->
+
+        <a-cylinder
+
+            id="vasilha"
+
+            position="0 1.55 -3"
+
+            radius="0.65"
+
+            height="0.15"
+
+            material="
+                color:#eeeeee;
+                shader:standard;
+                roughness:0.25;
+                metalness:0.05;
+                emissive:#eeeeee;
+                emissiveIntensity:0.08
+            ">
+
+        </a-cylinder>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         FRASCO A
+    ================================================= -->
+
+    <a-entity
+
+        id="frascoA"
+
+        position="-1.5 1.6 -3">
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            radius="0.18"
+
+            height="0.6"
+
+            material="
+                color:#4CC9F0;
+                shader:standard;
+                transparent:true;
+                opacity:0.9;
+                roughness:0.2;
+                emissive:#1c6d8a;
+                emissiveIntensity:0.25
+            "
+
+            animation__hoverin="
+                property:scale;
+                startEvents:mouseenter;
+                to:1.15 1.15 1.15;
+                dur:200
+            "
+
+            animation__hoverout="
+                property:scale;
+                startEvents:mouseleave;
+                to:1 1 1;
+                dur:200
+            ">
+
+        </a-cylinder>
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            position="0 0.36 0"
+
+            radius="0.06"
+
+            height="0.14"
+
+            color="#2c2f33">
+
+        </a-cylinder>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         FRASCO B
+    ================================================= -->
+
+    <a-entity
+
+        id="frascoB"
+
+        position="-0.8 1.6 -3">
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            radius="0.18"
+
+            height="0.6"
+
+            material="
+                color:#7B2CBF;
+                shader:standard;
+                transparent:true;
+                opacity:0.9;
+                roughness:0.2;
+                emissive:#4a1a70;
+                emissiveIntensity:0.25
+            "
+
+            animation__hoverin="
+                property:scale;
+                startEvents:mouseenter;
+                to:1.15 1.15 1.15;
+                dur:200
+            "
+
+            animation__hoverout="
+                property:scale;
+                startEvents:mouseleave;
+                to:1 1 1;
+                dur:200
+            ">
+
+        </a-cylinder>
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            position="0 0.36 0"
+
+            radius="0.06"
+
+            height="0.14"
+
+            color="#2c2f33">
+
+        </a-cylinder>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         FRASCO C
+    ================================================= -->
+
+    <a-entity
+
+        id="frascoC"
+
+        position="1.2 1.6 -3">
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            radius="0.18"
+
+            height="0.6"
+
+            material="
+                color:#F72585;
+                shader:standard;
+                transparent:true;
+                opacity:0.9;
+                roughness:0.2;
+                emissive:#8a1349;
+                emissiveIntensity:0.25
+            "
+
+            animation__hoverin="
+                property:scale;
+                startEvents:mouseenter;
+                to:1.15 1.15 1.15;
+                dur:200
+            "
+
+            animation__hoverout="
+                property:scale;
+                startEvents:mouseleave;
+                to:1 1 1;
+                dur:200
+            ">
+
+        </a-cylinder>
+
+
+        <a-cylinder
+
+            class="interativo"
+
+            position="0 0.36 0"
+
+            radius="0.06"
+
+            height="0.14"
+
+            color="#2c2f33">
+
+        </a-cylinder>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         PIPETA
+    ================================================= -->
+
+    <a-cylinder
+
+        position="0.4 1.44 -2.6"
+
+        rotation="0 0 70"
+
+        radius="0.015"
+
+        height="0.5"
+
+        color="#cfe8ff"
+
+        material="
+            shader:standard;
+            transparent:true;
+            opacity:0.6
+        ">
+
+    </a-cylinder>
+
+
+
+    <!-- =================================================
+         RECIPIENTE AUXILIAR
+    ================================================= -->
+
+    <a-cylinder
+
+        position="1.9 1.47 -3"
+
+        radius="0.15"
+
+        height="0.1"
+
+        open-ended="true"
+
+        material="
+            color:#dfeffb;
+            shader:standard;
+            transparent:true;
+            opacity:0.35
+        ">
+
+    </a-cylinder>
+
+
+
+    <!-- =================================================
+         PROFESSOR
+    ================================================= -->
+
+    <a-entity
+
+        id="professor"
+
+        position="0 0 -6">
+
+
+        <!-- corpo -->
+
+        <a-box
+
+            position="0 1.5 0"
+
+            width="0.8"
+
+            height="2"
+
+            depth="0.5"
+
+            material="
+                color:#f5f7fa;
+                shader:standard;
+                roughness:0.7
+            ">
+
+        </a-box>
+
+
+        <!-- camisa -->
+
+        <a-box
+
+            position="0 2.3 0.22"
+
+            width="0.5"
+
+            height="0.35"
+
+            depth="0.1"
+
+            color="#3c4650">
+
+        </a-box>
+
+
+        <!-- cabeça -->
+
+        <a-sphere
+
+            position="0 2.65 0"
+
+            radius="0.24"
+
+            color="#e0b291">
+
+        </a-sphere>
+
+
+        <!-- cabelo -->
+
+        <a-sphere
+
+            position="0 2.75 -0.03"
+
+            radius="0.25"
+
+            theta-length="140"
+
+            color="#6b6b6b">
+
+        </a-sphere>
+
+
+        <!-- prancheta -->
+
+        <a-box
+
+            position="0.5 1.55 0.15"
+
+            rotation="0 0 -10"
+
+            width="0.28"
+
+            height="0.35"
+
+            depth="0.02"
+
+            color="#c9840d">
+
+        </a-box>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         ALUNO 1
+    ================================================= -->
+
+    <a-entity
+
+        id="aluno1"
+
+        position="-3 0 -4">
+
+
+        <a-box
+            position="0 1.4 0"
+            width="0.7"
+            height="1.8"
+            depth="0.5"
+            color="#3a6ea5">
+        </a-box>
+
+
+        <a-sphere
+            position="0 2.5 0"
+            radius="0.22"
+            color="#c68a5b">
+        </a-sphere>
+
+
+        <a-sphere
+            position="0 2.62 -0.02"
+            radius="0.23"
+            theta-length="150"
+            color="#2b2118">
+        </a-sphere>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         ALUNO 2
+    ================================================= -->
+
+    <a-entity
+
+        id="aluno2"
+
+        position="3 0 -4">
+
+
+        <a-box
+            position="0 1.4 0"
+            width="0.7"
+            height="1.8"
+            depth="0.5"
+            color="#4a7d4a">
+        </a-box>
+
+
+        <a-sphere
+            position="0 2.5 0"
+            radius="0.22"
+            color="#e0b291">
+        </a-sphere>
+
+
+        <a-sphere
+            position="0 2.63 -0.02"
+            radius="0.23"
+            theta-length="150"
+            color="#4a3223">
+        </a-sphere>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         ALUNO 3
+    ================================================= -->
+
+    <a-entity
+
+        id="aluno3"
+
+        position="-3 0 -6">
+
+
+        <a-box
+            position="0 1.4 0"
+            width="0.7"
+            height="1.8"
+            depth="0.5"
+            color="#8a5a44">
+        </a-box>
+
+
+        <a-sphere
+            position="0 2.5 0"
+            radius="0.22"
+            color="#8a5a3c">
+        </a-sphere>
+
+
+        <a-sphere
+            position="0 2.62 -0.02"
+            radius="0.23"
+            theta-length="150"
+            color="#1c1c1c">
+        </a-sphere>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         ALUNO 4
+    ================================================= -->
+
+    <a-entity
+
+        id="aluno4"
+
+        position="3 0 -6">
+
+
+        <a-box
+            position="0 1.4 0"
+            width="0.7"
+            height="1.8"
+            depth="0.5"
+            color="#7a4a8a">
+        </a-box>
+
+
+        <a-sphere
+            position="0 2.5 0"
+            radius="0.22"
+            color="#c68a5b">
+        </a-sphere>
+
+
+        <a-sphere
+            position="0 2.62 -0.02"
+            radius="0.23"
+            theta-length="150"
+            color="#3a2a1c">
+        </a-sphere>
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         BANCADAS DOS OUTROS ALUNOS
+    ================================================= -->
+
+    <a-box
+
+        position="-3 0.8 -5"
+
+        width="2.2"
+        height="1.2"
+        depth="1"
+
+        material="
+            src:#bancada-canvas;
+            shader:standard;
+            roughness:0.6
+        ">
+
+    </a-box>
+
+
+    <a-box
+
+        position="3 0.8 -5"
+
+        width="2.2"
+        height="1.2"
+        depth="1"
+
+        material="
+            src:#bancada-canvas;
+            shader:standard;
+            roughness:0.6
+        ">
+
+    </a-box>
+
+
+
+    <!-- =================================================
+         BOLHAS
+    ================================================= -->
+
+    <a-entity id="bolhas"></a-entity>
+
+
+
+    <!-- =================================================
+         CÂMERA
+    ================================================= -->
+
+    <a-camera
+
+        id="camera"
+
+        position="0 1.6 2"
+
+        look-controls="enabled: true">
+
+
+        <!-- CURSOR DE OLHAR -->
+
+        <a-cursor
+
+            id="cursorGaze"
+
+            raycaster="
+                objects: .interativo;
+                far: 20
+            "
+
+            fuse="true"
+
+            fuse-timeout="1200"
+
+            color="#F72585"
+
+            material="
+                shader:flat;
+                opacity:0.9
+            "
+
+            animation__fusing="
+                property:scale;
+                startEvents:fusing;
+                from:1 1 1;
+                to:2 2 2;
+                dur:1200;
+                easing:linear
+            "
+
+            animation__mouseleave="
+                property:scale;
+                startEvents:mouseleave;
+                to:1 1 1;
+                dur:150
+            ">
+
+        </a-cursor>
+
+    </a-camera>
+
+
+
+    <!-- =================================================
+         CONTROLE ESQUERDO
+    ================================================= -->
+
+    <a-entity
+
+        id="controleEsquerdo"
+
+        laser-controls="hand: left"
+
+        raycaster="
+            objects: .interativo;
+            far: 20;
+            lineColor: #4CC9F0;
+            lineOpacity: 0.8
+        ">
+
+    </a-entity>
+
+
+
+    <!-- =================================================
+         CONTROLE DIREITO
+    ================================================= -->
+
+    <a-entity
+
+        id="controleDireito"
+
+        laser-controls="hand: right"
+
+        raycaster="
+            objects: .interativo;
+            far: 20;
+            lineColor: #F72585;
+            lineOpacity: 0.8
+        ">
+
+    </a-entity>
+
+
+</a-scene>
+
+
+
+<script>
+
+
+/* =====================================================
+   TEXTURAS
+===================================================== */
+
+(function desenharTexturas() {
+
+
+    /* ================================
+       PISO
+    ================================= */
+
+    const canvasFloor =
+        document.querySelector("#floor-canvas");
+
+    const ctxFloor =
+        canvasFloor.getContext("2d");
+
+
+    ctxFloor.fillStyle = "#d7dde2";
+
+    ctxFloor.fillRect(
+        0,
+        0,
+        512,
+        512
+    );
+
+
+    ctxFloor.fillStyle = "#c9d0d6";
+
+
+    ctxFloor.fillRect(
+        0,
+        0,
+        256,
+        256
+    );
+
+
+    ctxFloor.fillRect(
+        256,
+        256,
+        256,
+        256
+    );
+
+
+    ctxFloor.strokeStyle =
+        "rgba(120,130,140,0.35)";
+
+    ctxFloor.lineWidth = 3;
+
+
+    ctxFloor.strokeRect(
+        0,
+        0,
+        512,
+        512
+    );
+
+
+
+    /* ================================
+       BANCADA
+    ================================= */
+
+    const canvasBancada =
+        document.querySelector("#bancada-canvas");
+
+    const ctxBancada =
+        canvasBancada.getContext("2d");
+
+
+    ctxBancada.fillStyle =
+        "#c9a06a";
+
+
+    ctxBancada.fillRect(
+        0,
+        0,
+        512,
+        512
+    );
+
+
+    ctxBancada.strokeStyle =
+        "rgba(120,80,40,0.15)";
+
+    ctxBancada.lineWidth = 2;
+
+
+    for (let i = 0; i < 14; i++) {
+
+        const y =
+            i * 38 +
+            Math.random() * 10;
+
+
+        ctxBancada.beginPath();
+
+
+        ctxBancada.moveTo(
+            0,
+            y
+        );
+
+
+        ctxBancada.bezierCurveTo(
+
+            150,
+            y + 12,
+
+            350,
+            y - 12,
+
+            512,
+            y
+
+        );
+
+
+        ctxBancada.stroke();
+
+    }
+
+})();
+
+
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const professor =
+    document.querySelector("#professor");
+
+
+const frascoA =
+    document.querySelector("#frascoA");
+
+
+const frascoB =
+    document.querySelector("#frascoB");
+
+
+const frascoC =
+    document.querySelector("#frascoC");
+
+
+const vasilha =
+    document.querySelector("#vasilha");
+
+
+const instrucao =
+    document.querySelector("#instrucao");
+
+
+const dialogo =
+    document.querySelector("#dialogo");
+
+
+const botaoProfessor =
+    document.querySelector("#botaoProfessor");
+
+
+const mensagemFinal =
+    document.querySelector("#mensagemFinal");
+
+
+
+/* =====================================================
+   CONTROLE
+===================================================== */
+
+let etapa = 0;
+
+let experimentoConcluido = false;
+
+
+
+/* =====================================================
+   DIÁLOGO
+===================================================== */
+
+let dialogoTimeout;
+
+
+function falar(
+    texto,
+    tempo = 4000
+) {
+
+
+    clearTimeout(dialogoTimeout);
+
+
+    dialogo.innerText =
+        texto;
+
+
+    dialogo.style.display =
+        "block";
+
+
+    requestAnimationFrame(() => {
+
+        dialogo.classList.add(
+            "visivel"
+        );
+
+    });
+
+
+    dialogoTimeout =
+        setTimeout(() => {
+
+
+            dialogo.classList.remove(
+                "visivel"
+            );
+
+
+            setTimeout(() => {
+
+                dialogo.style.display =
+                    "none";
+
+            }, 350);
+
+
+        }, tempo);
+
+}
+
+
+
+/* =====================================================
+   BOLHAS
+===================================================== */
+
+function emitirBolhas(cor) {
+
+
+    const container =
+        document.querySelector(
+            "#bolhas"
+        );
+
+
+    for (
+        let i = 0;
+        i < 14;
+        i++
+    ) {
+
+
+        const offsetX =
+            (Math.random() - 0.5) * 0.9;
+
+
+        const offsetZ =
+            (Math.random() - 0.5) * 0.9;
+
+
+        const tamanho =
+            Math.random() * 0.03 + 0.015;
+
+
+        const bolha =
+            document.createElement(
+                "a-sphere"
+            );
+
+
+        bolha.setAttribute(
+            "radius",
+            tamanho
+        );
+
+
+        bolha.setAttribute(
+            "color",
+            cor
+        );
+
+
+        bolha.setAttribute(
+            "material",
+            "shader:flat; opacity:0.85; transparent:true"
+        );
+
+
+        bolha.setAttribute(
+            "position",
+            `${offsetX} 1.6 ${-3 + offsetZ}`
+        );
+
+
+        bolha.setAttribute(
+            "animation",
+            {
+                property: "position",
+
+                to:
+                    `${offsetX} ${2.1 + Math.random() * 0.4} ${-3 + offsetZ}`,
+
+                dur:
+                    900 +
+                    Math.random() * 500,
+
+                easing:
+                    "easeOutQuad"
+            }
+        );
+
+
+        bolha.setAttribute(
+            "animation__fade",
+            {
+                property:
+                    "material.opacity",
+
+                to: 0,
+
+                dur: 900,
+
+                easing:
+                    "easeInQuad"
+            }
+        );
+
+
+        container.appendChild(
+            bolha
+        );
+
+
+        setTimeout(
+            () => bolha.remove(),
+            1500
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   REAÇÃO
+===================================================== */
+
+function reagir(cor) {
+
+
+    vasilha.setAttribute(
+        "material",
+        `color:${cor};
+         shader:standard;
+         roughness:0.25;
+         metalness:0.05;
+         emissive:${cor};
+         emissiveIntensity:0.2`
+    );
+
+
+    emitirBolhas(cor);
+
+
+    vasilha.setAttribute(
+        "animation",
+        `
+        property: scale;
+        dir: alternate;
+        dur: 400;
+        loop: 3;
+        to: 1.15 1.15 1.15
+        `
+    );
+
+}
+
+
+
+/* =====================================================
+   SELECIONAR FRASCO
+===================================================== */
+
+function selecionarFrasco(id) {
+
+
+    /* =================================================
+       FRASCO A
+    ================================================= */
+
+    if (id === "frascoA") {
+
+
+        if (etapa !== 0) {
+
+            falar(
+                "Esse não é o próximo material."
+            );
+
+            return;
+        }
+
+
+        etapa = 1;
+
+
+        frascoA.setAttribute(
+            "visible",
+            "false"
+        );
+
+
+        reagir(
+            "#4CC9F0"
+        );
+
+
+        instrucao.innerText =
+            "Agora adicione o Frasco B.";
+
+
+        falar(
+            "Primeiro material adicionado.",
+            2500
+        );
+
+
+        return;
+
+    }
+
+
+
+    /* =================================================
+       FRASCO B
+    ================================================= */
+
+    if (id === "frascoB") {
+
+
+        if (etapa !== 1) {
+
+            falar(
+                "Esse não é o próximo material."
+            );
+
+            return;
+        }
+
+
+        etapa = 2;
+
+
+        frascoB.setAttribute(
+            "visible",
+            "false"
+        );
+
+
+        reagir(
+            "#7B2CBF"
+        );
+
+
+        instrucao.innerText =
+            "Agora adicione o Frasco C.";
+
+
+        falar(
+            "Segundo material adicionado.",
+            2500
+        );
+
+
+        return;
+
+    }
+
+
+
+    /* =================================================
+       FRASCO C
+    ================================================= */
+
+    if (id === "frascoC") {
+
+
+        if (etapa !== 2) {
+
+            falar(
+                "Esse não é o próximo material."
+            );
+
+            return;
+        }
+
+
+        etapa = 3;
+
+
+        frascoC.setAttribute(
+            "visible",
+            "false"
+        );
+
+
+        reagir(
+            "#F72585"
+        );
+
+
+        experimentoConcluido =
+            true;
+
+
+        instrucao.innerText =
+            "EXPERIMENTO CONCLUÍDO!";
+
+
+        falar(
+            "Experimento concluído.",
+            3000
+        );
+
+
+        setTimeout(() => {
+
+
+            botaoProfessor.style.display =
+                "block";
+
+
+        }, 1800);
+
+
+    }
+
+}
+
+
+
+/* =====================================================
+   INTERAÇÃO COM OS FRASCOS
+===================================================== */
+
+document
+    .querySelectorAll(".interativo")
+    .forEach(elemento => {
+
+
+        elemento.addEventListener(
+            "click",
+            function () {
+
+
+                const frasco =
+                    this.closest(
+                        "[id^='frasco']"
+                    );
+
+
+                if (!frasco)
+                    return;
+
+
+                selecionarFrasco(
+                    frasco.id
+                );
+
+            }
+        );
+
+    });
+
+
+
+/* =====================================================
+   HOVER DOS FRASCOS
+===================================================== */
+
+document
+    .querySelectorAll(".interativo")
+    .forEach(elemento => {
+
+
+        elemento.addEventListener(
+            "mouseenter",
+            () => {
+
+                elemento.setAttribute(
+                    "scale",
+                    "1.15 1.15 1.15"
+                );
+
+            }
+        );
+
+
+        elemento.addEventListener(
+            "mouseleave",
+            () => {
+
+                elemento.setAttribute(
+                    "scale",
+                    "1 1 1"
+                );
+
+            }
+        );
+
+    });
+
+
+
+/* =====================================================
+   INÍCIO
+===================================================== */
+
+setTimeout(() => {
+
+
+    falar(
+        "Bom dia, turma.",
+        3000
+    );
+
+
+}, 1500);
+
+
+
+setTimeout(() => {
+
+
+    falar(
+        "Hoje vocês realizarão um experimento considerado bastante difícil para alunos iniciantes.",
+        5000
+    );
+
+
+}, 5000);
+
+
+
+setTimeout(() => {
+
+
+    falar(
+        "Quem concluir corretamente será reconhecido como Aluno Destaque da faculdade.",
+        5000
+    );
+
+
+}, 11000);
+
+
+
+setTimeout(() => {
+
+
+    instrucao.innerText =
+        "Selecione o Frasco A para começar.";
+
+
+}, 17000);
+
+
+
+/* =====================================================
+   CHAMAR PROFESSOR
+===================================================== */
+
+botaoProfessor.addEventListener(
+    "click",
+    () => {
+
+
+        botaoProfessor.style.display =
+            "none";
+
+
+        instrucao.style.display =
+            "none";
+
+
+        falar(
+            "Professor! Terminei o experimento.",
+            3500
+        );
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Você terminou?",
+                3000
+            );
+
+
+        }, 3500);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Tem certeza de que fez tudo corretamente?",
+                4000
+            );
+
+
+        }, 7000);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Esse experimento não é exatamente simples.",
+                4000
+            );
+
+
+        }, 11500);
+
+
+
+        /* =================================================
+           PROFESSOR SE APROXIMA
+        ================================================= */
+
+        setTimeout(() => {
+
+
+            professor.setAttribute(
+                "animation",
+                `
+                property: position;
+                to: 0 0 -3.8;
+                dur: 1500;
+                easing: easeInOutQuad
+                `
+            );
+
+
+        }, 15500);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Vou verificar os outros experimentos primeiro.",
+                4000
+            );
+
+
+        }, 17500);
+
+
+
+        /* =================================================
+           PROFESSOR FALA COM OS ALUNOS
+        ================================================= */
+
+        setTimeout(() => {
+
+
+            falar(
+                "Muito bem. Vamos verificar o seu.",
+                3500
+            );
+
+
+        }, 22000);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Está correto...",
+                3000
+            );
+
+
+        }, 27000);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Mas precisamos ter certeza de que não houve alguma ajuda.",
+                5000
+            );
+
+
+        }, 31000);
+
+
+
+        /* =================================================
+           COMENTÁRIOS DOS OUTROS ALUNOS
+        ================================================= */
+
+        setTimeout(() => {
+
+
+            falar(
+                "Ela terminou antes de todo mundo?",
+                3000
+            );
+
+
+        }, 37000);
+
+
+
+        setTimeout(() => {
+
+
+            falar(
+                "Como ela conseguiu?",
+                3000
+            );
+
+
+        }, 41000);
+
+
+
+        /* =================================================
+           FINAL
+        ================================================= */
+
+        setTimeout(() => {
+
+
+            mensagemFinal.style.display =
+                "flex";
+
+
+            requestAnimationFrame(() => {
+
+
+                mensagemFinal.classList.add(
+                    "visivel"
+                );
+
+
+            });
+
+
+        }, 46000);
+
+    }
+);
+
+
+
+/* =====================================================
+   SUPORTE AO BOTÃO DO CONTROLE
+===================================================== */
+
+/*
+    O botão de trigger dos controles do Quest
+    também dispara "click" no objeto atingido
+    pelo raycaster do laser.
+
+    Esses listeners ajudam a garantir que
+    os dois controles funcionem.
+*/
+
+
+const controleDireito =
+    document.querySelector(
+        "#controleDireito"
+    );
+
+
+const controleEsquerdo =
+    document.querySelector(
+        "#controleEsquerdo"
+    );
+
+
+
+if (controleDireito) {
+
+    controleDireito.addEventListener(
+        "triggerdown",
+        () => {
+
+            const raycaster =
+                controleDireito.components.raycaster;
+
+            if (!raycaster)
+                return;
+
+            const interseccoes =
+                raycaster.intersections;
+
+            if (
+                interseccoes &&
+                interseccoes.length > 0
+            ) {
+
+                const objeto =
+                    interseccoes[0].object.el;
+
+
+                const frasco =
+                    objeto.closest(
+                        "[id^='frasco']"
+                    );
+
+
+                if (frasco) {
+
+                    selecionarFrasco(
+                        frasco.id
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+
+if (controleEsquerdo) {
+
+    controleEsquerdo.addEventListener(
+        "triggerdown",
+        () => {
+
+            const raycaster =
+                controleEsquerdo.components.raycaster;
+
+            if (!raycaster)
+                return;
+
+            const interseccoes =
+                raycaster.intersections;
+
+            if (
+                interseccoes &&
+                interseccoes.length > 0
+            ) {
+
+                const objeto =
+                    interseccoes[0].object.el;
+
+
+                const frasco =
+                    objeto.closest(
+                        "[id^='frasco']"
+                    );
+
+
+                if (frasco) {
+
+                    selecionarFrasco(
+                        frasco.id
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+
+/* =====================================================
+   ENTRADA NO VR
+===================================================== */
+
+const scene =
+    document.querySelector("a-scene");
+
+
+scene.addEventListener(
+    "enter-vr",
+    () => {
+
+        console.log(
+            "Experiência iniciada no Meta Quest."
+        );
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>
